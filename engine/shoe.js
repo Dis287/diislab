@@ -17,7 +17,7 @@ export function split(mesh){
  for(let i=0;i<idx.length;i+=3){merge(idx[i],idx[i+1]);merge(idx[i],idx[i+2])}
  let groups=new Map()
  for(let i=0;i<idx.length;i+=3){
- let k=head(rank[ids[idx[i]]);if(!groups.has(k))groups.set(k,[])
+ let k=head(rank[ids[idx[i]]]);if(!groups.has(k))groups.set(k,[])
  groups.get(k).push(idx[i],idx[i+1],idx[i+2])
  }
  const sections=[...groups.keys()].sort((a,b)=>a-b).map(k=>groups.get(k))
