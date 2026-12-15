@@ -1,0 +1,1 @@
+{"name":"diislab-studio","type":"module","private":true,"scripts":{"build":"node build.js","preview":"python3 -m http.server 3000 --directory dist","test":"python3 tests/browser.py"},"dependencies":{"gsap":"3.15.1","three":"0.187.0"},"devDependencies":{"esbuild":"0.28.2"}}

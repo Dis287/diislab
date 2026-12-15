@@ -1,0 +1,56 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import shutil
+out=Path('proofs')
+out.mkdir(exist_ok=True)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--enable-unsafe-swiftshader'])
+ p=b.new_page(viewport=dict(width=390,height=844),has_touch=True)
+ errors=[]
+ p.on('pageerror',lambda e:print(e) or errors.append(str(e)))
+ p.goto('http://localhost:3000/')
+ def frame(id):
+  p.wait_for_function("s=>document.querySelector('#view').dataset.id===s",arg=id,timeout=90000)
+ def wait(condition):p.wait_for_function('()=>Number(document.querySelector("#view").dataset.frame)'+condition,timeout=60000)
+ frame('apex')
+ p.wait_for_timeout(2600)
+ p.screenshot(path=out/'phone.jpg')
+ p.click('#open')
+ p.wait_for_function("document.body.dataset.mode==='work'")
+ p.mouse.wheel(0,480);wait('>40')
+ p.click('#index');p.click('a[href="#project/pulse"]')
+ frame('pulse');wait('===0')
+ p.wait_for_timeout(650)
+ p.touchscreen.tap(195,364)
+ assert p.is_visible('#focus')
+ p.click('#about');assert p.is_visible('#case');p.click('#dismiss')
+ p.locator('#scrub').press('End');wait('===10000')
+ p.click('#next');wait('===0')
+ p.click('#sound');assert p.get_attribute('#sound','aria-pressed')=='true'
+ p.click('#sound')
+ session=p.context.new_cdp_session(p)
+ def swipe(x,y):
+  for i in range(6):
+   session.send('Input.dispatchTouchEvent',dict(type='touchStart' if not i else 'touchMove',touchPoints=[dict(x=100+x*i,y=550+y*i)]))
+  session.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+ before=p.locator('canvas').screenshot()
+ swipe(27,0)
+ p.wait_for_timeout(400)
+ assert before!=p.locator('canvas').screenshot()
+ wait('===0')
+ swipe(0,-50)
+ wait('>150')
+ p.click('nav a[href="#studio"]')
+ p.wait_for_function("document.body.dataset.mode==='studio'")
+ p.screenshot(path=out/'studio.jpg')
+ p.click('nav a[href="#contact"]')
+ frame('noir')
+ p.wait_for_timeout(600)
+ p.screenshot(path=out/'contact.jpg')
+ assert not p.evaluate("document.querySelector('form').checkValidity()")
+ p.fill('input[type=email]','test@example.org');p.fill('textarea','A motion test')
+ assert p.evaluate("document.querySelector('form').checkValidity()")
+ p.set_viewport_size(dict(width=1280,height=800));p.click('.word');frame('apex');p.wait_for_timeout(800)
+ p.screenshot(path=out/'desktop.jpg')
+ assert not errors,errors
+ print('Wheel, touch, range, chapters, contact validation, index, labels, restart and sound passed')
