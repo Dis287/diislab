@@ -62,8 +62,14 @@ await copyFile("studio.css", "dist/studio.css");
 await writeFile(
   "dist/index.html",
   (await readFile("index.html", "utf8"))
-    .replace(/<script type="importmap">.*?<\/script>/, "")
+    .replace(/<script type="importmap">.*?<\/script>/s, "")
     .replace("engine/app.js", "app.js"),
 );
 await copyFile("notices/three.txt", "dist/three.txt");
 await copyFile("notices/gsap.txt", "dist/gsap.txt");
+// The browser experience does not require this optional export.
+import {existsSync} from 'node:fs'
+if(existsSync('dist/diislab-motion.mp4')){
+ const page=await readFile('dist/index.html','utf8')
+ await writeFile('dist/index.html',page.replace('</article>','</article><a href="./diislab-motion.mp4">Motion reel · 00:11 ↗</a>'))
+}

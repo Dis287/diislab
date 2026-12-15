@@ -24,3 +24,5 @@ Run blender -b -t 2 -P production/pulse.py from an empty output directory to reg
 
 ## Short motion export
 Start the production build locally, then run python3 production/reel.py. This captures 270 WebGL frames into proofs/reel and encodes a 960 × 540, 24 fps H.264 cut in dist. Run python3 production/score.py with NumPy and SciPy to synthesize and mux the stereo score. The interactive routes do not depend on the video or autoplay its sound. An optional release includes the reel beside the website.
+
+After the optional score export, run npm run build once more to add the reel link to the index. The source ZIP excludes derived visual assets and the rendered film. Keep a copy of the pinned models for offline rebuilds.
