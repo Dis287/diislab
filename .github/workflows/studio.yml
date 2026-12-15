@@ -1,0 +1,29 @@
+name: Studio browser checks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/studio.yml', 'engine/**', 'index.html', 'studio.css', 'tests/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright==1.51.0 pillow==11.2.1
+          python3 -m playwright install chromium
+      - run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 &
+          sleep 1
+          python3 -u tests/browser.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frame-checks
+          path: proofs/
+          retention-days: 2
