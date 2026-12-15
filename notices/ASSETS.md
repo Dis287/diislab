@@ -6,3 +6,5 @@ Independent concepts. No endorsement, sponsorship or commercial commission by th
 * [Materials Variants Shoe](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe), © 2021 Shopify, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include rearranging triangle indices and independent animation of construction layers.
 
 The original assets are fetched from Khronos. Keep attribution with public distributions. These are artistic visualizations. Component motion and clearances do not describe an approved engineering procedure. Review visible trademarks, third-party notices and commercial usage rights before any client release.
+
+The burger ingredient sheet is original AI imagery made with OpenAI ImageGen for this study. No client, trademark license or exclusivity claimed. Three.js uses MIT terms. GSAP uses the [standard license](https://gsap.com/standard-license/). Any studio edit using the source should retain the credit view. Suomi Horizons is a link to the original case by Diis. Pulse is an independent DIISLAB acoustic design.
