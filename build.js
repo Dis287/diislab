@@ -36,7 +36,7 @@ for (const name of ["CarConcept", "MaterialsVariantsShoe"]) {
   )
     throw Error("Check changed asset before release: " + name);
 }
-for (const name of ["ember", "bitter"]) {
+for (const name of ["bitter"]) {
   execFileSync("ffmpeg", [
     "-y",
     "-loglevel",
@@ -67,9 +67,19 @@ await writeFile(
 );
 await copyFile("notices/three.txt", "dist/three.txt");
 await copyFile("notices/gsap.txt", "dist/gsap.txt");
-// The browser experience does not require this optional export.
-import {existsSync} from 'node:fs'
-if(existsSync('dist/diislab-motion.mp4')){
- const page=await readFile('dist/index.html','utf8')
- await writeFile('dist/index.html',page.replace('</article>','</article><a href="./diislab-motion.mp4">Motion reel · 00:11 ↗</a>'))
+await mkdir("dist/art/film", { recursive: true });
+for (const id of ["apex", "pulse", "ember"])
+  await copyFile("art/film/" + id + ".mp4", "dist/art/film/" + id + ".mp4");
+
+import { existsSync } from "node:fs";
+if (existsSync("art/film/reel.mp4")) {
+  await copyFile("art/film/reel.mp4", "dist/diislab-motion.mp4");
+  const page = await readFile("dist/index.html", "utf8");
+  await writeFile(
+    "dist/index.html",
+    page.replace(
+      "</article>",
+      '</article><a href="./diislab-motion.mp4">Motion reel ↗</a>',
+    ),
+  );
 }

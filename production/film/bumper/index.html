@@ -1,0 +1,18 @@
+<!doctype html><html><head><style>
+html,body{margin:0;background:#0b0a09;color:#f6f3eb}
+main{width:1280px;height:720px;overflow:hidden;display:grid;place-items:center}
+#mark{font: bold 150px Arial;letter-spacing:-12px}svg{width:76px;height:76px;vertical-align:top;margin:23px 0 0 10px}
+#caption{position:absolute;top:474px;font:18px monospace;letter-spacing:5px}
+</style></head>
+<body><main id="spot" data-composition-id="spot" data-start="0" data-duration="1.5" data-width="1280" data-height="720" data-fps="24">
+<div id="mark">DIISLAB<svg viewBox="0 0 32 32"><path d="M16 0v32M0 16h32M5 5l22 22M5 27L27 5" stroke="#ff592f" stroke-width="4"/></svg></div>
+<div id="caption">MOTION STUDIO</div></main>
+<script src="gsap.min.js"></script>
+<script>
+const tl=gsap.timeline({paused:true})
+tl.from('#mark',{duration:.44,opacity:0,y:28,ease:'power3.out'},0)
+.from('svg',{duration:.62,rotation:-90,ease:'power2.out'},0)
+.from('#caption',{duration:.38,opacity:0,y:6},.11)
+.to('#spot',{duration:.23,opacity:0},1.27)
+window.__timelines={spot:tl}
+</script></body></html>

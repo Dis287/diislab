@@ -416,3 +416,8 @@ aside {
     border-radius: 16px;
   }
 }
+#view video{width:100%;height:100%;object-fit:cover;background:#090909;cursor:ns-resize}
+#inspect{position:absolute;left:var(--pad);top:max(85px,12vh);z-index:2;text-shadow:0 1px 8px #111}
+@media(max-aspect-ratio: 6/5){#view video{object-fit:contain;object-position:center 43%}}
+@media(max-width:700px){#inspect{top:8%}}
+@media(max-height:480px){#inspect{top:14%}}

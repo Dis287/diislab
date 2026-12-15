@@ -2,7 +2,7 @@ import * as T from "three";
 import { car } from "./car.js";
 import { pulse } from "./acoustic.js";
 import { shoe } from "./shoe.js";
-import { ember, bitter } from "./taste.js";
+import { bitter } from "./taste.js";
 import { time, noir } from "./objects.js";
 function north(root) {
   const mat = new T.ShaderMaterial({
@@ -41,11 +41,11 @@ export const works = [
     car,
     "#97563d",
     [
-      "Scroll to drive. Drag to orbit. Tap a component to identify it.",
-      "Follow the front axle into the rim.",
-      "Tire, wheel and brake pull away on separate tracks.",
-      "The shell lifts clear of the cabin.",
-      "Wheel, brake and body return to the road.",
+      "Scroll through the bend.",
+      "The front wheels turn into the corner.",
+      "Tree shadows sweep across the paint.",
+      "The rear wing catches the light.",
+      "The road opens up.",
     ],
   ],
   [
@@ -55,9 +55,9 @@ export const works = [
     pulse,
     "#ad8d72",
     [
-      "Twelve parts form one acoustic driver.",
-      "The cap lifts away from the cone.",
-      "Fourteen turns of copper carry the signal.",
+      "Fourteen turns of copper.",
+      "The camera follows the voice coil.",
+      "The cone moves toward the basket.",
       "A permanent magnet surrounds the coil gap.",
       "The moving assembly seats inside the basket.",
     ],
@@ -66,14 +66,14 @@ export const works = [
     "ember",
     "Ember",
     "Food",
-    ember,
+    null,
     "#ac4121",
     [
-      "A brioche stack, taken apart in midair.",
+      "A sesame bun under the knife.",
       "Steam drifts past the toasted edges.",
-      "The patty lands first.",
-      "Cold tomato and lettuce follow the hot cheddar.",
-      "A sesame crown closes the stack.",
+      "Hot cheddar folds over the patty.",
+      "Ketchup slips over the edge.",
+      "Lettuce, cheese and a toasted bun.",
     ],
   ],
   [
@@ -168,19 +168,19 @@ export const processSteps = [
 
 export const notes = {
   apex: [
-    "The wheel as a cut point",
-    "The camera tracks alongside the body until the front wheel fills the frame. The tire continues out along the axle while the rim, caliper and disc hold their positions for a beat. Orbit the open shell to see what the painted surfaces concealed.",
-    "Car Concept by Eric Chadwick, Darmstadt Graphics Group. Adapted under CC BY 4.0. The road and motion are procedural.",
+    "Through the bend",
+    "A trackside pan slows as the car passes the lens. Inspect wheel opens a separate engineering study from Car Concept. The model depicts a different vehicle.",
+    "Film by Harvey Tan Villarino via Pexels. Wheel adapted from Car Concept by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0.",
   ],
   pulse: [
     "From signal to movement",
-    "Follow the copper wire through fourteen turns. The magnetic gap is the small space between the central pole and the plate. The camera crosses that gap before the full arrangement comes back into view.",
-    "Original driver study derived from our Blender profiles. The winding follows a continuous helix in the browser.",
+    "The camera follows the copper winding before pulling out to reveal the magnetic assembly. Inspect driver opens the interactive design study.",
+    "Original acoustic concept. Blender Cycles and Open Image Denoise. Illustrative geometry.",
   ],
   ember: [
     "Weight and temperature",
-    "Four layers arrive at different speeds. The warm ingredients settle with a small rebound while vapor rises past the stack. Scrub backwards to compare the tomato and the surface of the cheddar.",
-    "ImageGen ingredient cutouts, simulated settling and WebGL steam.",
+    "A kitchen montage from three photographers. Scrub back through the sauce, the placement of the cheeseburger patty and the heat of the grill. Each setup features a different burger.",
+    "Film by Ron Lach, Mihman Duğanlı and Aida Shukuhi via Pexels.",
   ],
   bitter: [
     "The edge of the glass",

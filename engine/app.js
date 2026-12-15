@@ -1,3 +1,4 @@
+import { film } from "./film.js";
 import * as T from "three";
 import { gsap } from "gsap";
 import { studio, s } from "./world.js";
@@ -9,6 +10,15 @@ const $ = (q) => document.querySelector(q),
   menu = $("#directory"),
   status = $("#status"),
   focus = $("#focus");
+const cinema = film(view, status),
+  inspect = $("#inspect");
+let inspection = "",
+  lastSlug = "";
+inspect.onclick = () => {
+  inspection = inspection ? "" : lastSlug;
+  focus.hidden = true;
+  request();
+};
 const less = matchMedia("(prefers-reduced-motion: reduce)");
 let r,
   scene,
@@ -49,6 +59,10 @@ function init() {
   resize();
 }
 function resize() {
+  if (!r) {
+    request();
+    return;
+  }
   let w = view.clientWidth,
     h = view.clientHeight;
   r.setPixelRatio(
@@ -142,8 +156,40 @@ function render() {
     about = mode === "studio";
   const i = work ? Math.min(count - 1, Math.floor(progress * count)) : current;
   const t = work ? progress * count - i : contact ? 0.43 : progress;
-  if (active !== i) loadWork(i);
+
   let [slug, name, cat, fn, color, beats] = works[i];
+  if (lastSlug !== slug) inspection = "";
+  lastSlug = slug;
+  inspect.hidden = home || about || i > 1;
+  inspect.textContent = inspection
+    ? "Back to film ↩"
+    : i
+      ? "Inspect driver ＋"
+      : "Inspect wheel ＋";
+  const filming = !about && i < 3 && !inspection;
+  cinema(filming ? slug : "", home ? 0.421 + 0.579 * t : t, barValue());
+  function barValue() {
+    return Math.round(progress * 10000);
+  }
+  if (!filming && !r) {
+    try {
+      init();
+    } catch (e) {
+      status.textContent = "WebGL 2 unavailable for inspection.";
+      view.style.opacity = 0;
+      return;
+    }
+  }
+  if (r) r.domElement.hidden = filming;
+  if (filming) {
+    if (active !== -1) {
+      token++;
+      dispose(root);
+      root = null;
+      draw = null;
+      active = -1;
+    }
+  } else if (active !== i) loadWork(i);
   const edge = work && i < count - 1 ? 1 - 0.64 * s(t, 0.94, 1) : 1;
   document.body.style.setProperty("--tone", color);
   $("#brand").style.opacity = home ? 1 - s(t, 0, 0.28) : 0;
@@ -165,11 +211,15 @@ function render() {
     const tag = original
       ? "Original case by Diis"
       : "Independent concept" +
-        (["ember", "bitter"].includes(slug) ? " · AI imagery" : "");
+        (["bitter"].includes(slug) ? " · AI imagery" : "");
     label(
       cat + " / " + tag,
       name,
-      beats[phase],
+      inspection
+        ? i === 0
+          ? "Car Concept wheel study · Scroll to separate. Drag to orbit."
+          : "Scroll to assemble. Drag to orbit. Tap a part."
+        : beats[phase],
       original ? "Open case ↗" : work ? "Project ↗" : "Back to work ↗",
       original
         ? "https://suomihorizons.com/case/"
@@ -196,6 +246,11 @@ function render() {
     : Math.round(100 * t) + "%";
   bar.value = Math.round(progress * 10000);
   bar.style.setProperty("--pos", progress * 100 + "%");
+  if (filming) {
+    view.style.opacity = edge;
+    audio(slug, t);
+    return;
+  }
   if (!draw) return;
   const w = view.clientWidth,
     h = view.clientHeight,
@@ -209,6 +264,7 @@ function render() {
     h,
   );
   scene.fog = slug === "apex" ? new T.FogExp2(new T.Color(color), 0.009) : null;
+  r.toneMappingExposure = slug === "apex" ? 1.8 : 1.2;
   scene.environmentRotation.y = t * 3 + drag;
   const start = home ? intro.v * (1 - s(t, 0, 0.1)) : 0;
   draw(home ? 0.195 * t : t, cam, drag - 0.44 * start, narrow);
@@ -237,6 +293,7 @@ function go(value, smooth = false) {
   request();
 }
 function route() {
+  inspection = "";
   menu.close();
   $("#case").close();
   focus.hidden = true;
@@ -393,11 +450,4 @@ window.onscroll = () => {
 };
 window.onresize = resize;
 history.scrollRestoration = "manual";
-try {
-  init();
-  route();
-} catch (err) {
-  console.error(err);
-  status.textContent = "WebGL 2 unavailable. Reload to retry.";
-  status.onclick = () => location.reload();
-}
+route();

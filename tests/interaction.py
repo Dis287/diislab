@@ -20,6 +20,7 @@ with sync_playwright() as pw:
  p.mouse.wheel(0,480);wait('>40')
  p.click('#index');p.click('a[href="#project/pulse"]')
  frame('pulse');wait('===0')
+ p.click('#inspect');p.wait_for_selector('canvas:visible');frame('pulse')
  p.wait_for_timeout(650)
  p.touchscreen.tap(195,364)
  assert p.is_visible('#focus')

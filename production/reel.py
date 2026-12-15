@@ -1,27 +1,13 @@
-"""Capture exact scroll positions with the live renderer. Run with npm run preview."""
-import base64,subprocess,shutil
+"""Conform the 18 second, 24 fps studio review edit."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
-folder=Path('proofs/reel')
-folder.mkdir(parents=True,exist_ok=True)
-with sync_playwright() as pw:
- browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--enable-unsafe-swiftshader'])
- page=browser.new_page(viewport={'width':960,'height':540},reduced_motion='reduce')
- page.add_init_script("""const original=HTMLCanvasElement.prototype.getContext;
- HTMLCanvasElement.prototype.getContext=function(kind,params){return original.call(this,kind,kind==='webgl2'?{...params,preserveDrawingBuffer:true}:params)}
- """)
- page.goto('http://localhost:3000/#project/apex')
- page.add_style_tag(content='header,footer,#readout,#about,#focus,#status{display:none!important}#shade{opacity:.55}')
- index=0
- for slug,start,end in [('apex',0,.22),('apex',.34,.68),('pulse',.33,.65),('ember',.36,.94),('bitter',.22,.76),('stride',.52,.93),('calibre',.19,.59),('noir',.39,.96),('suomi',0,1)]:
-  page.evaluate('s=>location.hash="project/"+s',slug)
-  page.wait_for_function('s=>document.querySelector("#view").dataset.id===s',arg=slug,timeout=90000)
-  for i in range(30):
-   target=round(10000*(start+(end-start)*i/29))
-   page.evaluate('p=>scrollTo(0,p/10000*(document.documentElement.scrollHeight-innerHeight))',target)
-   page.wait_for_function('p=>Math.abs(Number(document.querySelector("#view").dataset.frame)-p)<8',arg=target)
-   page.screenshot(path=folder/f'{index:04}.jpg',quality=94)
-   index+=1
-  print(slug,index,flush=True)
- browser.close()
-subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','24','-i',str(folder/'%04d.jpg'),'-c:v','libx264','-crf','17','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart','dist/diislab-motion.mp4'],check=True)
+import subprocess as sp
+import sys
+Path('proofs').mkdir(exist_ok=True)
+sp.run([sys.executable,'production/score.py'],check=True)
+sources=['art/film/apex.mp4','art/film/pulse.mp4','art/film/ember.mp4','production/film/ident.mp4']
+args=[]; graph=[]
+for i,(src,start,length) in enumerate(zip(sources,[29,0,2,0],[120,72,204,36])):
+ args+=['-threads','1','-i',src]
+ graph.append(f'[{i}:v]trim=start_frame={start}:end_frame={start+length},setpts=PTS-STARTPTS,scale=1280:720:flags=lanczos,setsar=1,format=yuv420p[v{i}]')
+graph.append('[v0][v1][v2][v3]concat=n=4:v=1:a=0[v]')
+sp.run(['ffmpeg','-y','-loglevel','error',*args,'-i','proofs/score.wav','-filter_complex_threads','1','-filter_complex',';'.join(graph),'-map','[v]','-map','4:a','-c:v','libx264','-threads','2','-crf','19','-preset','veryfast','-c:a','aac','-b:a','192k','-movflags','+faststart','art/film/reel.mp4'],check=True)
